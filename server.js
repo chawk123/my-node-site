@@ -34,7 +34,3 @@ app.get('/about', (req, res) => {
 app.get('/contact', (req, res) => {
   res.sendFile(__dirname + '/public/contact.html')
 })
-
-function toggleMenu() {
-  document.querySelector('.nav-links').classList.toggle('active')
-}

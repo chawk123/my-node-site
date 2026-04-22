@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <title>About</title>
+        <link rel="stylesheet" href="hamburger.css">
+    </head>
+
+    <body>
+        <a href="/"><img src="logo.png" alt="Logo" class="logo"></a>
+        <nav class="navbar">
+            <h1 class="noto-serif-uniquifier">Business Burger</h1>
+            <div class="hamburger" onclick="toggleMenu()"></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li> |
+                <li><a href="about.html">About</a></li> |
+                <li><a href="contact.html">Contact</a></li>
+            </ul>    
+        </nav>
+
+        <hr>
+
+        <h1 class="noto-serif-uniquifier">About The Site</h1>
+        <picture>
+            <source srcset="mascot.png" media="(max-width: 400px)">
+            <source srcset="mascot.png" media="(max-width: 700px)">
+            <source srcset="mascot.png">
+            <img src="mascot.png" alt="Business Burger Mascot" class="mascot" loading="lazy">
+        </picture>
+
+        <p class="roboto-uniquifier">This page tells visitors about the site and what the site does.</p>
+        
+        <footer>Other types of information</footer>
+    </body>
+    <script>
+        function toggleMenu() {
+            document.querySelector('.nav-links').classList.toggle('active')
+        }
+    </script>
+</html>

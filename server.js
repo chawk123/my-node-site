@@ -1,36 +1,23 @@
 const express = require('express')
- 
+const path = require('path');
+
 const app = express()
- 
 const PORT = 3000
- 
-app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`)
-})
+
+app.use(express.static(path.join(__dirname, 'public')));
 
 app.get('/', (req, res) => {
-    res.send("<h1>Welcome to My Website</h1>")
-})
-
-
-app.get('/about', (req, res) => {
-    res.send("<h1>About Me</h1><p>This page describes me.</p>")
-})
-
-
-app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`)
-})
-
-
-app.get('/', (req, res) => {
-  res.sendFile(__dirname + '/public/index.html')
+  res.sendFile(path.join(__dirname, 'public', 'index.html'))
 })
 
 app.get('/about', (req, res) => {
-  res.sendFile(__dirname + '/public/about.html')
+  res.sendFile(path.join(__dirname, 'public', 'about.html'))
 })
 
 app.get('/contact', (req, res) => {
-  res.sendFile(__dirname + '/public/contact.html')
+  res.sendFile(path.join(__dirname, 'public', 'contact.html'))
+})
+
+app.listen(PORT, () => {
+  console.log(`Server running at http://localhost:${PORT}`)
 })

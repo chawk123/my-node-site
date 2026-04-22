@@ -1,0 +1,49 @@
+<!--The second image is on the About page.
+I chose the fonts of Serif and Sans Serif because they go well together.
+The two fonts combine traditional elegance with modern clarity.
+I used normal font weights for the headers and the content. 700px for header and 400px for content.
+I used rem and media queries to make the typography responsive.
+I used my images for presenting the logo and they company mascot.
+I used png's because it allowed transparency.
+I ensured by using the picture tag for art direction.
+The techniques I used were media quieries, along with rem, and used the picture tag for images.
+These changes can be seen on any page of the website, however, the images can only be seen on the index and about page.-->
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <title>Home</title>
+        <link rel="stylesheet" href="hamburger.css">
+    </head>
+
+    <body class="grid">
+        <a href="/"><img src="logo.png" alt="Logo" class="logo"></a>
+        <nav class="navbar">
+            <h1 class="noto-serif-uniquifier">Business Burger</h1>
+            <div class="hamburger" onclick="toggleMenu()"></div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li> |
+                <li><a href="about.html">About</a></li> |
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+
+        <hr>
+
+        <h1 class="noto-serif-uniquifier">Welcome to the Business Burger Website</h1>
+        <p class="roboto-uniquifier">This is the homepage.</p>
+        <!---The logo will be a responsive image, making it easier for mobile users-->
+        <picture>
+            <source srcset="logo.png" media="(max-width: 400px)">
+            <source srcset="logo.png" media="(max-width: 700px)">
+            <source srcset="logo.png">
+            <img src="logo.png" alt="Business Burger Logo" loading="lazy">
+        </picture>
+        <footer>Other types of information</footer>
+    </body>
+    <script>
+        function toggleMenu() {
+            document.querySelector('.nav-links').classList.toggle('active')
+        }
+    </script>
+</html>
